@@ -1,0 +1,136 @@
+/* ==========================================================
+   app.css — Ajustes propios de la versión en React
+   (lo demás viene igual de la Entrega 2)
+   ========================================================== */
+
+/* El <main> recibe el foco al cambiar de página (para lectores de
+   pantalla), pero no es un control: no necesita anillo de foco. */
+.principal:focus,
+.principal:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Botón "Cerrar sesión" con el mismo aspecto que los enlaces del menú */
+.nav-principal__boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: var(--espacio-s);
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+  font-weight: 700;
+  color: var(--color-error);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.nav-principal__boton:hover {
+  background: var(--color-error-suave);
+}
+
+@media (min-width: 1280px) {
+  .nav-principal__boton {
+    white-space: nowrap;
+  }
+}
+
+/* Filtro de una sola columna, alineado a la izquierda */
+.filtro {
+  width: min(100%, 32rem);
+}
+
+/* Buscador con filtros: celular en columna; escritorio en una fila */
+.buscador--filtros {
+  display: grid;
+  gap: var(--espacio-m);
+}
+
+@media (min-width: 768px) {
+  .buscador--filtros {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .buscador--filtros .campo-formulario:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .buscador--filtros {
+    grid-template-columns: 1fr 14rem 14rem auto;
+  }
+
+  .buscador--filtros .campo-formulario:first-child {
+    grid-column: auto;
+  }
+}
+
+/* En React el listado no lleva barra lateral: 3 columnas en escritorio */
+@media (min-width: 1024px) {
+  .lista-vacantes--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Campos con error */
+.campo-formulario [aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: 3px;
+}
+
+.resumen-errores ul {
+  margin-top: var(--espacio-s);
+  padding-left: 1.25rem;
+}
+
+.resumen-errores a {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* Texto largo dentro de una tarjeta (descripción, requisitos…) */
+.texto-largo {
+  white-space: pre-line;
+}
+
+/* Lista de definición sencilla (datos del candidato) */
+.lista-datos {
+  display: grid;
+  gap: var(--espacio-s);
+}
+
+.lista-datos div {
+  display: grid;
+  gap: 0 var(--espacio-s);
+}
+
+@media (min-width: 768px) {
+  .lista-datos div {
+    grid-template-columns: 9rem 1fr;
+  }
+}
+
+.lista-datos dt {
+  font-weight: 700;
+}
+
+.lista-datos dd {
+  margin: 0;
+}
+
+/* Botones desactivados mientras se guarda */
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.etiqueta-estatus--cancelada,
+.etiqueta-estatus--cerrada {
+  background: var(--color-fondo);
+  color: var(--color-texto-secundario);
+  border: 1px solid var(--color-borde);
+}

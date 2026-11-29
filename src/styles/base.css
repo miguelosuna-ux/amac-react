@@ -1,0 +1,132 @@
+/* ==========================================================
+   base.css — Reset, cuerpo, tipografía, enlaces y foco
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* respeta el tamaño que el usuario elija en su navegador */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente-base);
+  font-size: var(--texto-base);
+  line-height: var(--interlineado);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  color: var(--color-texto);
+}
+
+h1 { font-size: var(--texto-h1); }
+h2 { font-size: var(--texto-h2); }
+h3 { font-size: var(--texto-h3); }
+
+@media (min-width: 1024px) {
+  h1 { font-size: var(--texto-h1-grande); }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primario);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-primario-oscuro);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* Foco visible: doble anillo (amarillo + negro) que se ve sobre cualquier fondo */
+:focus-visible {
+  outline: 3px solid var(--color-foco-borde);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-foco);
+}
+
+/* Enlace "Saltar al contenido" */
+.saltar-contenido {
+  position: absolute;
+  left: -9999px;
+  top: var(--espacio-m);
+  z-index: 100;
+  padding: var(--espacio-m) var(--espacio-l);
+  background: var(--color-superficie);
+  color: var(--color-primario);
+  font-weight: 700;
+  border-radius: var(--radio);
+}
+
+.saltar-contenido:focus {
+  left: var(--espacio-m);
+}
+
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.texto-secundario {
+  color: var(--color-texto-secundario);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
