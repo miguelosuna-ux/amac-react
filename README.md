@@ -1,6 +1,7 @@
 # AMAC Empleo — Aplicación web (React + Supabase + Vercel)
 
 Proyecto final · Entrega 3 · **OT2026-WEB**
+Miguel Osuna #646660
 
 AMAC Empleo es una bolsa de trabajo para personas adultas mayores. Tiene tres tipos de usuario:
 
